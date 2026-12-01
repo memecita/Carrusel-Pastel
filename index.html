@@ -1,12 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
-<script src="PAGINAPRO.js"></script>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Dinámica — Actividad JS</title>
+    <title>Pastelería Papatolio — Dulzura en cada bocado</title>
     <style>
-
         :root {
             --fondo:        #f4f6fb;
             --td:           #f374ff;
@@ -28,10 +26,11 @@
             --acento:       #b95bb3;
             --acento-hover: #b6068d;
             --sombra:       rgba(0,0,0,0.45);
-            --header-bg:     #9800af;
+            --header-bg:    #9800af;
         }
 
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { scroll-behavior: smooth; overflow-x: hidden; max-width: 100vw; }
 
         body {
             font-family: 'Segoe UI', sans-serif;
@@ -41,7 +40,29 @@
             min-height: 100vh;
         }
 
-        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 10px rgba(211, 134, 204, 0.4); }
+            50% { box-shadow: 0 0 25px rgba(211, 134, 204, 0.9); }
+        }
+
+        .seccion-animada {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .seccion-animada.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         header {
             background-color: var(--header-bg);
             color: white;
@@ -54,37 +75,6 @@
             z-index: 100;
             box-shadow: 0 2px 8px rgba(0,0,0,0.3);
         }
-        .fondo-banner {
-            background-image: url(images\ \(2\).jfif);
-            background-repeat: no-repeat;
-            background-size: cover;
-            height: 450px;
-            position: relative;
-            margin-bottom: 2rem;
-            display: grid;
-            grid-template-rows: max-content 1fr;
-            grid-template-areas: "nav" "content";
-            min-height: 100vh;
-        }
-
-        .contenido-banner{
-        color: var(--blanco);
-        position: absolute;
-        background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7));
-        width: 100%;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        }
-
-        .contenido-banner .ubicacion{
-        display: flex;
-        align-items: center;
-        grid-template-columns: auto;
-        }
-
         header h1 { font-size: 1.3rem; letter-spacing: 0.5px; }
 
         #btn-tema {
@@ -100,12 +90,116 @@
         }
         #btn-tema:hover { transform: scale(1.06); }
 
+        .fondo-banner {
+            background-image: url("images (2).jfif");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            height: 450px;
+            position: relative;
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-rows: max-content 1fr;
+            min-height: 60vh;
+        }
+        .contenido-banner {
+            color: white;
+            position: absolute;
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7));
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .historia-seccion {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        .historia-contenido {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            background: var(--tarjeta);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px var(--sombra);
+            border: 1px solid var(--borde);
+        }
+        .historia-texto h2 {
+            font-size: 2.2rem;
+            color: var(--acento-hover);
+            margin-bottom: 0.5rem;
+        }
+        .historia-subtitulo {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--texto);
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+        .historia-texto p {
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            color: var(--texto);
+            opacity: 0.85;
+        }
+        .btn-historia {
+            margin-top: 1rem;
+            background: var(--acento);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+        .btn-historia:hover {
+            background: var(--acento-hover);
+            transform: translateY(-3px);
+        }
+        .historia-imagen {
+            position: relative;
+        }
+        .img-historia {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+        .img-historia:hover {
+            transform: scale(1.02);
+        }
+        .historia-badge {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: var(--header-bg);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            font-weight: 700;
+        }
+        .historia-badge span { font-size: 1.5rem; }
+
         main {
             max-width: 1100px;
             margin: 0 auto;
             padding: 2.5rem 1.5rem 4rem;
         }
-
         .titulo-seccion {
             font-size: 1.5rem;
             font-weight: 700;
@@ -115,81 +209,159 @@
             color: var(--texto);
         }
 
-        
-        .table2 {
-            border: none;
-            background-color: var(--header-bg);
-            border-radius: 10px;
-            margin: 20px auto;
-            border-collapse: separate;
-            border-spacing: 15px;
-            max-width: 1000px;
-            width: 90%;
+        .pasos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
         }
-
-        .table2 h2{
-            color: #ffffff;
-        }
-
-        .subtitulo h2{
-            color: #ffffff;
-            font-family: sans-serif;
-            font-size: 40px;
+        .paso-card {
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+            padding: 2rem;
             text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .paso-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--sombra);
+        }
+        .paso-numero {
+            width: 50px;
+            height: 50px;
+            background: var(--acento);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 4px 10px rgba(211, 134, 204, 0.4);
+        }
+        .paso-card h3 {
+            margin-bottom: 0.8rem;
+            color: var(--acento-hover);
+        }
+        .paso-card p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--texto);
+            opacity: 0.85;
         }
 
-        .table2 td {
-            background-color: var(--td);
-            border-radius: 15px;
-            padding: 20px;
-            vertical-align: middle;
-            width: 50%;
+        .esencia-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
         }
-
-        .columna-imagen {
+        .esencia-card {
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+            padding: 2rem;
             text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
         }
-
-        .img-promo {
-            max-width: 100%;
-            height: auto;
-            max-height: 300px;
-            border-radius: 10px;
+        .esencia-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px var(--sombra);
+        }
+        .esencia-icono {
+            font-size: 3rem;
+            margin-bottom: 1rem;
             display: inline-block;
+            animation: float 3s ease-in-out infinite;
         }
-    
+        .esencia-card h3 {
+            margin-bottom: 0.8rem;
+            color: var(--acento-hover);
+        }
+        .esencia-card p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--texto);
+            opacity: 0.9;
+        }
+
+        .ig-section {
+            background: linear-gradient(135deg, var(--acento), var(--acento-hover));
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            color: white;
+            margin: 3rem auto;
+            max-width: 900px;
+            position: relative;
+            overflow: hidden;
+        }
+        .ig-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+        .ig-section h2 { font-size: 2rem; margin-bottom: 0.5rem; position: relative; z-index: 1; }
+        .ig-section > p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 1.5rem; position: relative; z-index: 1; }
+        
+        .ig-usuario {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        .btn-ig {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            color: var(--acento-hover);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            margin-top: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: pulse-glow 2s infinite;
+            position: relative;
+            z-index: 1;
+        }
+        .btn-ig:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
 
         .carrusel-contenedor {
-            position: relative;      /* necesario para posicionar las flechas */
+            position: relative;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px;
         }
-        .carrusel-wrapper {
-            overflow: hidden;
-            border-radius: 12px;
-        }
-
-        /*
-         La "cinta" de tarjetas.
-         display: flex pone todas las tarjetas en fila.
-         transition hace que el deslizamiento sea suave.
-         JS cambia transform: translateX(-Xpx) para moverla.
-        */
+        .carrusel-wrapper { overflow: hidden; border-radius: 12px; }
         .carrusel-track {
             display: flex;
             gap: 1.2rem;
-            transition: transform 0.4s ease;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
             padding: 0.5rem 0.2rem 1rem;
+            align-items: stretch;
+            will-change: transform;
         }
-
-        /* Cada tarjeta de producto */
         .producto-card {
-            /*
-             calc(25% - 0.9rem) → cada tarjeta ocupa 1/4 del ancho
-             menos el espacio del gap. Así entran 4 exactas.
-             flex-shrink: 0 → evita que se achiquen.
-            */
-            flex: 0 0 calc(25% - 0.9rem);
+            flex: 0 0 calc((100% - (1.2rem * (var(--items, 4) - 1))) / var(--items, 4));
             min-width: 0;
-
             background-color: var(--tarjeta);
             border: 1px solid var(--borde);
             border-radius: 12px;
@@ -199,46 +371,27 @@
             display: flex;
             flex-direction: column;
         }
-
         .producto-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 8px 20px var(--sombra);
         }
-
         .producto-card img {
             width: 100%;
-            aspect-ratio: 1 / 1;   /* siempre cuadrada */
+            aspect-ratio: 4 / 3;
             object-fit: cover;
             display: block;
         }
-
         .producto-info {
-            padding: 0.9rem 1rem 1rem;
+            padding: 0.75rem 0.8rem;
             display: flex;
             flex-direction: column;
             flex: 1;
             gap: 0.35rem;
         }
-
-        .producto-nombre {
-            font-weight: 700;
-            font-size: 0.95rem;
-            line-height: 1.3;
-        }
-
-        .producto-descripcion {
-            font-size: 0.82rem;
-            color: #888;
-            flex: 1;
-        }
-
-        .producto-precio {
-            font-size: 1.2rem;
-            font-weight: 800;
-            color: var(--acento);
-        }
-
-        /* Botón Agregar al carrito */
+        .producto-nombre { font-weight: 700; font-size: 0.95rem; line-height: 1.3; }
+        .producto-descripcion { font-size: 0.82rem; color: #888; flex: 1; }
+        .producto-precio { font-size: 1.2rem; font-weight: 800; color: var(--acento); }
+        
         .btn-agregar {
             margin-top: 0.5rem;
             background-color: var(--acento);
@@ -257,7 +410,6 @@
             transform: scale(1.02);
         }
 
-        /* ── FLECHAS DEL CARRUSEL ── */
         .flecha {
             position: absolute;
             top: 50%;
@@ -265,8 +417,8 @@
             background: var(--acento);
             color: white;
             border: none;
-            width: 42px;
-            height: 42px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             font-size: 1.2rem;
             cursor: pointer;
@@ -279,18 +431,15 @@
         }
         .flecha:hover { background-color: var(--acento-hover); transform: translateY(-50%) scale(1.1); }
         .flecha:disabled { background: #ccc; cursor: default; transform: translateY(-50%); }
+        #btn-anterior { left: -19px; }
+        #btn-siguiente { right: -19px; }
 
-        #btn-anterior { left: -20px; }
-        #btn-siguiente { right: -20px; }
-
-        /* ── INDICADORES (puntitos) ── */
         .indicadores {
             display: flex;
             justify-content: center;
             gap: 0.5rem;
-            margin-top: 1rem;
+            margin-top: 14px;
         }
-
         .punto {
             width: 10px;
             height: 10px;
@@ -300,12 +449,8 @@
             cursor: pointer;
             transition: background-color 0.2s, transform 0.2s;
         }
-        .punto.activo {
-            background: var(--acento);
-            transform: scale(1.3);
-        }
+        .punto.activo { background: var(--acento); transform: scale(1.3); }
 
-        /* ── CARRITO FLOTANTE ── */
         #carrito-flotante {
             position: fixed;
             bottom: 1.5rem;
@@ -321,10 +466,22 @@
             border: none;
             transition: transform 0.2s;
             z-index: 200;
+            display: none;
+            align-items: center;
+            gap: 9px;
         }
         #carrito-flotante:hover { transform: scale(1.05); }
-
-        /* Animación de "rebote" al agregar */
+        #carrito-flotante .contador {
+            display: inline-grid;
+            min-width: 25px;
+            height: 25px;
+            padding: 0 6px;
+            place-items: center;
+            color: var(--acento);
+            background: white;
+            border-radius: 50%;
+            font-size: 0.82rem;
+        }
         @keyframes rebote {
             0%   { transform: scale(1); }
             40%  { transform: scale(1.25); }
@@ -333,427 +490,344 @@
         }
         .rebote { animation: rebote 0.4s ease; }
 
-        /* ── FOOTER ── */
+        .checkout-overlay {
+            position: fixed; inset: 0; z-index: 1000;
+            display: none; align-items: center; justify-content: center;
+            padding: 18px; background: rgba(0, 0, 0, 0.62); backdrop-filter: blur(4px);
+        }
+        .checkout-overlay.abierto { display: flex; }
+        .checkout-ventana {
+            position: relative; width: min(100%, 620px); max-height: min(90vh, 850px);
+            overflow-y: auto; padding: 28px; color: var(--texto); background: var(--tarjeta);
+            border: 1px solid var(--borde); border-radius: 18px;
+            box-shadow: 0 18px 60px rgba(0,0,0,0.3);
+            animation: checkout-entrada 0.25s ease both;
+        }
+        @keyframes checkout-entrada {
+            from { opacity: 0; transform: translateY(15px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .checkout-cerrar {
+            position: absolute; top: 14px; right: 15px; width: 36px; height: 36px;
+            border: 0; border-radius: 50%; color: var(--texto); background: var(--fondo);
+            font-size: 22px; cursor: pointer;
+        }
+        .checkout-encabezado { padding-right: 38px; margin-bottom: 22px; }
+        .checkout-encabezado h2 { margin-bottom: 6px; font-size: 1.55rem; }
+        .checkout-lista { display: grid; gap: 10px; margin-bottom: 18px; }
+        .checkout-item {
+            display: grid; grid-template-columns: 1fr auto auto; align-items: center;
+            gap: 12px; padding: 12px; background: var(--fondo); border: 1px solid var(--borde);
+            border-radius: 10px;
+        }
+        .checkout-item-nombre { font-weight: 650; font-size: 0.92rem; }
+        .checkout-item-precio { font-weight: 700; white-space: nowrap; }
+        .checkout-quitar {
+            border: 0; color: var(--acento-hover); background: transparent;
+            cursor: pointer; font-size: 0.82rem; font-weight: 700;
+        }
+        .checkout-total {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 16px 2px; margin-bottom: 18px; border-top: 1px solid var(--borde);
+            border-bottom: 1px solid var(--borde); font-size: 1.12rem;
+        }
+        .checkout-total strong { color: var(--acento-hover); font-size: 1.35rem; }
+        
+        .checkout-metodos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+        .checkout-metodo {
+            display: flex; align-items: center; gap: 9px; padding: 13px;
+            border: 1px solid var(--borde); border-radius: 10px; cursor: pointer;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        .checkout-metodo:has(input:checked) {
+            border-color: var(--acento);
+            background: color-mix(in srgb, var(--acento) 12%, var(--tarjeta));
+        }
+        .checkout-panel {
+            display: none; padding: 16px; margin-top: 12px;
+            background: var(--fondo); border: 1px solid var(--borde); border-radius: 12px;
+        }
+        .checkout-panel.activo { display: block; animation: checkout-entrada 0.2s ease both; }
+        .checkout-alias {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 10px; padding: 12px; margin: 12px 0; background: var(--tarjeta);
+            border: 1px dashed var(--acento); border-radius: 9px;
+        }
+        .checkout-copiar {
+            padding: 8px 12px; color: white; background: var(--acento); border: 0;
+            border-radius: 7px; cursor: pointer; font-weight: 650;
+        }
+        .checkout-aviso {
+            padding: 12px; margin-top: 12px; color: var(--texto); background: var(--tarjeta);
+            border-left: 4px solid var(--acento); border-radius: 6px; font-size: 0.84rem; line-height: 1.5;
+        }
+        .checkout-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+        .checkout-acciones button {
+            flex: 1; min-width: 150px; padding: 12px 15px; border: 0; border-radius: 9px;
+            font-size: 0.92rem; font-weight: 700; cursor: pointer; transition: transform 0.2s;
+        }
+        .checkout-acciones button:hover { transform: translateY(-2px); }
+        .checkout-principal { color: white; background: var(--acento); }
+        .checkout-principal:hover { background: var(--acento-hover); }
+        .checkout-secundario { color: var(--texto); background: var(--fondo); border: 1px solid var(--borde) !important; }
+        .checkout-vacio { padding: 20px; text-align: center; color: var(--texto); opacity: 0.8; }
+        .checkout-mensaje { min-height: 20px; margin-top: 10px; font-size: 0.86rem; line-height: 1.45; }
+        .checkout-mensaje.error { color: #c0392b; }
+        .checkout-mensaje.ok { color: #218653; }
+
         footer {
             background-color: var(--header-bg);
-            color: rgba(255,255,255,0.75);
+            color: rgba(255,255,255,0.85);
             text-align: center;
-            padding: 1rem;
-            font-size: 0.85rem;
+            padding: 2rem 1rem;
+            font-size: 0.9rem;
+            margin-top: 3rem;
         }
-        
-@media (max-width: 600px) {
-
-    body {
-        overflow-x: hidden;
-    }
-
-    header {
-        flex-direction: column;
-        gap: 10px;
-        padding: 12px;
-        text-align: center;
-    }
-
-    header h1 {
-        font-size: 1.2rem;
-    }
-
-    #btn-tema {
-        font-size: 0.8rem;
-        padding: 8px 14px;
-    }
-
-    .fondo-banner {
-        height: 260px;
-        min-height: 260px;
-        margin-bottom: 1rem;
-        background-position: center;
-    }
-
-    .contenido-banner {
-        width: 100%;
-        height: 100%;
-        padding: 10px;
-    }
-
-    .contenido-banner .Ubicacion {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-        text-align: center;
-    }
-
-    .contenido-banner .Ubicacion p:first-child {
-        font-size: 22px !important;
-    }
-
-    .contenido-banner .Ubicacion p:last-child {
-        font-size: 15px !important;
-    }
-
-    .table2 {
-        display: block;
-        width: 94%;
-        max-width: 440px;
-        margin: 15px auto;
-        padding: 6px;
-        border-spacing: 0;
-    }
-
-    .table2 tbody,
-    .table2 tr,
-    .table2 td {
-        display: block;
-        width: 100%;
-    }
-
-    .table2 td {
-        padding: 12px;
-        margin-bottom: 10px;
-    }
-
-    .table2 td h1 {
-        font-size: 20px !important;
-        margin-bottom: 8px !important;
-        text-align: center;
-    }
-
-    .table2 td p {
-        font-size: 13px !important;
-        line-height: 1.4;
-        margin-bottom: 5px;
-    }
-
-    .img-promo {
-        width: 100%;
-        max-height: 180px;
-        object-fit: cover;
-    }
-
-    main {
-        width: 100%;
-        padding: 20px 12px 60px;
-    }
-
-    .titulo-seccion {
-        font-size: 1.25rem;
-        margin-bottom: 15px;
-    }
-
-    .carrusel-contenedor {
-        padding: 0 12px;
-    }
-
-    .carrusel-wrapper {
-        border-radius: 10px;
-    }
-
-    .carrusel-track {
-        gap: 0.3rem;
-    }
-
-    .producto-card {
-        flex: 0 0 100%;
-        min-width: 0;
-    }
-
-    .producto-card img {
-        width: 100%;
-        height: 180px;
-        aspect-ratio: auto;
-        object-fit: cover;
-    }
-
-    .producto-info {
-        padding: 12px;
-        gap: 5px;
-    }
-
-    .producto-nombre {
-        font-size: 0.95rem;
-    }
-
-    .producto-descripcion {
-        font-size: 0.78rem;
-        line-height: 1.3;
-    }
-
-    .producto-precio {
-        font-size: 1.05rem;
-    }
-
-    .btn-agregar {
-        font-size: 0.85rem;
-        padding: 9px;
-    }
-
-    .flecha {
-        width: 32px;
-        height: 32px;
-        font-size: 0.9rem;
-    }
-
-    #btn-anterior {
-        left: -5px;
-    }
-
-    #btn-siguiente {
-        right: -5px;
-    }
-
-    .indicadores {
-        margin-top: 10px;
-    }
-
-    .punto {
-        width: 9px;
-        height: 9px;
-    }
-
-    #carrito-flotante {
-        bottom: 10px;
-        right: 10px;
-        padding: 9px 13px;
-        font-size: 0.85rem;
-    }
-
-    footer {
-        padding: 12px;
-        font-size: 0.75rem;
-    }
-
-}
-
-@media (min-width: 601px) and (max-width: 900px) {
-
-    header {
-        padding: 12px 20px;
-    }
-
-    .fondo-banner {
-        height: 380px;
-        min-height: 380px;
-        background-position: center;
-    }
-
-    .contenido-banner .Ubicacion {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 8px;
-    }
-
-    .contenido-banner .Ubicacion p:first-child {
-        font-size: 32px !important;
-    }
-
-    .contenido-banner .Ubicacion p:last-child {
-        font-size: 24px !important;
-    }
-
-    .table2 {
-        width: 95%;
-        border-spacing: 8px;
-    }
-
-    .table2 td {
-        padding: 12px;
-    }
-
-    .table2 td h1 {
-        font-size: 22px !important;
-    }
-
-    .table2 td p {
-        font-size: 14px !important;
-        line-height: 1.4;
-    }
-
-    .img-promo {
-        max-width: 100%;
-        max-height: 220px;
-        object-fit: contain;
-    }
-
-    main {
-        padding: 25px 20px 50px;
-    }
-
-    .carrusel-track {
-        gap: 1.2rem;
-    }
-
-    .producto-card {
-        flex: 0 0 calc(50% - 0.9rem);
-    }
-
-    .producto-card img {
-        width: 100%;
-        aspect-ratio: 1 / 1;
-        object-fit: cover;
-    }
-
-    .flecha {
-        width: 36px;
-        height: 36px;
-    }
-
-}
-
-@media (min-width: 901px) {
-
-    header {
-        padding: 1rem 2rem;
-    }
-
-    main {
-        max-width: 1100px;
-        margin: auto;
-        padding: 2.5rem 1.5rem 4rem;
-    }
-
-    .fondo-banner {
-        height: 450px;
-        min-height: 100vh;
-        background-position: center;
-    }
-
-    .table2 {
-        width: 90%;
-        max-width: 1000px;
-        margin: 20px auto;
-    }
-
-    .table2 td {
-        width: 50%;
-        padding: 20px;
-    }
-
-    .img-promo {
-        max-width: 100%;
-        max-height: 300px;
-    }
-
-    .carrusel-track {
-        gap: 1.2rem;
-    }
-
-    .producto-card {
-        flex: 0 0 calc(25% - 0.9rem);
-    }
-
-    .producto-card img {
-        aspect-ratio: 1 / 1;
-    }
-
-}
-.carrusel-contenedor {
-    width: 95%;
-    max-width: 950px;
-    margin: auto;
-}
-
-.carrusel-wrapper {
-    width: 100%;
-}
-
-.producto-info {
-    padding: 0.75rem 0.8rem;
-}
+        footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: opacity 0.2s;
+        }
+        footer a:hover { opacity: 0.8; text-decoration: underline; }
+
+        @media (max-width: 900px) {
+            .carrusel-contenedor { padding: 0 30px; }
+        }
+
+        @media (max-width: 768px) {
+            .historia-contenido {
+                grid-template-columns: 1fr;
+                padding: 2rem 1.5rem;
+                gap: 2rem;
+                text-align: center;
+            }
+            .historia-texto h2 { font-size: 1.8rem; }
+            .historia-badge {
+                bottom: -15px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: max-content;
+            }
+            .btn-historia { width: 100%; }
+        }
+
+        @media (max-width: 600px) {
+            header { padding: 12px 15px; }
+            header h1 { font-size: 1.1rem; }
+            #btn-tema { padding: 8px 12px; font-size: 0.8rem; }
+            
+            .fondo-banner { height: 280px; min-height: 280px; }
+            .contenido-banner .Ubicacion p:first-child { font-size: 28px !important; }
+            .contenido-banner .Ubicacion p:last-child { font-size: 16px !important; }
+            
+            main { padding: 20px 15px 80px; }
+            
+            .carrusel-contenedor { padding: 0 10px; }
+            .flecha { width: 34px; height: 34px; font-size: 0.9rem; background: rgba(209, 134, 204, 0.9); }
+            #btn-anterior { left: 0; }
+            #btn-siguiente { right: 0; }
+            
+            .producto-card { flex: 0 0 100%; }
+            .producto-card img { aspect-ratio: 16 / 10; }
+            
+            #carrito-flotante { right: 15px; bottom: 15px; padding: 10px 16px; font-size: 0.9rem; }
+            
+            .checkout-overlay { padding: 10px; }
+            .checkout-ventana { padding: 20px 15px; max-height: 95vh; border-radius: 14px; }
+            .checkout-metodos { grid-template-columns: 1fr; gap: 10px; }
+            .checkout-item { grid-template-columns: 1fr auto; gap: 8px 12px; padding: 10px; }
+            .checkout-item-precio { grid-column: 1; }
+            .checkout-quitar { grid-column: 2; grid-row: 1 / span 2; }
+            .checkout-acciones { flex-direction: column; gap: 10px; }
+            .checkout-acciones button { width: 100%; }
+            
+            .ig-section { padding: 2rem 1.5rem; }
+            .ig-usuario { font-size: 1.3rem; }
+            .btn-ig { padding: 0.8rem 1.5rem; font-size: 0.95rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 <body>
 
-<!-- ============================================================
-     HEADER
-============================================================ -->
 <header>
-    <h1>Pastelería Papatolio</h1>
-    <!--
-        onclick="cambiarTema()" llama a la función en dinamica.js
-        classList.toggle("oscuro") agrega o quita la clase del body
-    -->
+    <h1>🧁 Pastelería Papatolio</h1>
     <button id="btn-tema" onclick="cambiarTema()">🌙 Modo Oscuro</button>
 </header>
-<section class="fondo-banner">
+
+<section class="fondo-banner seccion-animada">
     <div class="contenido-banner">
         <div class="Ubicacion">
-            <p style="font-size: 45px; color: #e26eff;">Pastelería Papatolio</p>
-            <p style="font-size: 40px; color: #f9f9f9;">En Berazategui, Buenos Aires</p>
+            <p style="font-size: 45px; color: #e26eff; font-weight: 800;">Pastelería Papatolio</p>
+            <p style="font-size: 24px; color: #f9f9f9;">Endulzando Berazategui, Buenos Aires 📍</p>
         </div>
     </div>
 </section>
 
-<table class="table2">
-    <tr>
-        <td>
-            <h1 style="color: #ffffff; font-size: 27px; margin-bottom: 10px;">Nuestra historia</h1>
-            <p style="font-size: 17px;">Más de 500 años transmitiendo emociones a través de pasteles.</p>
-            <p style="font-size: 17px;">Siendo un emprendimiento ubicado en la provincia de Buenos Aires,</p>
-            <p style="font-size: 17px;">todo comenzó con Papatolio, quien a los 17 años tenía una pasión que</p>
-            <p style="font-size: 17px;">se transformó en un negocio propio, al que llamó Pastelería Papatolio:</p>
-            <p style="font-size: 17px;">Una pastelería donde la calidad y sabor son parte de cada vida.</p>
-        </td>
-        <td class="columna-imagen">
-            <img src="promo.jfif" alt="Promoción" class="img-promo">
-        </td>
-    </tr>
-</table>
+<section class="historia-seccion seccion-animada">
+    <div class="historia-contenido">
+        <div class="historia-texto">
+            <h2>Nuestra Historia</h2>
+            <p class="historia-subtitulo">Más de 500 años transmitiendo emociones a través de pasteles.</p>
+            <p>Todo comenzó con Papatolio, quien a los 17 años transformó una pasión familiar en un sueño hecho realidad en Berazategui. Desde entonces, cada receta lleva el sello de lo hecho en casa, con ingredientes frescos y ese toque de amor que solo se encuentra en los recuerdos de la infancia.</p>
+            <p>No somos solo una pastelería, somos el lugar donde tus momentos especiales se vuelven inolvidables.</p>
+            <button class="btn-historia" onclick="document.getElementById('redes').scrollIntoView({behavior: 'smooth'})">Seguinos en Instagram</button>
+        </div>
+        <div class="historia-imagen">
+            <img src="promo.jfif" alt="Nuestra pastelería" class="img-historia">
+            <div class="historia-badge">
+                <span>🏆</span>
+                <p>Calidad Artesanal</p>
+            </div>
+        </div>
+    </div>
+</section>
 
 <main>
-
     <h2 class="titulo-seccion">Nuestros Postres</h2>
-
-    <!--
-        ESTRUCTURA DEL CARRUSEL:
-        .carrusel-contenedor → posiciona las flechas
-        .carrusel-wrapper    → recorta con overflow: hidden
-        .carrusel-track      → la fila de tarjetas que se mueve
-        Las tarjetas .producto-card las genera JS automáticamente
-    -->
-    <div class="carrusel-contenedor">
-
-        <!-- Flecha izquierda -->
+    
+    <div class="carrusel-contenedor seccion-animada">
         <button class="flecha" id="btn-anterior" onclick="moverCarrusel(-1)">◀</button>
-
         <div class="carrusel-wrapper">
-            <!-- JS llena este div con las tarjetas de productos -->
             <div class="carrusel-track" id="carrusel-track"></div>
         </div>
-
-        <!-- Flecha derecha -->
         <button class="flecha" id="btn-siguiente" onclick="moverCarrusel(1)">▶</button>
-
     </div>
-
-    <!-- Puntitos indicadores — JS los genera automáticamente -->
     <div class="indicadores" id="indicadores"></div>
 
+    <section class="seccion-animada" style="margin-top: 4rem;">
+        <h2 class="titulo-seccion">¿Cómo hacer tu pedido?</h2>
+        <div class="pasos-grid">
+            <div class="paso-card">
+                <div class="paso-numero">1</div>
+                <h3>Elegí tus favoritos</h3>
+                <p>Navegá nuestro carrusel y agregá al carrito todo lo que se te antoje.</p>
+            </div>
+            <div class="paso-card">
+                <div class="paso-numero">2</div>
+                <h3>Copiá el resumen</h3>
+                <p>Revisá tu carrito, elegí tu medio de pago y copiá el resumen del pedido.</p>
+            </div>
+            <div class="paso-card">
+                <div class="paso-numero">3</div>
+                <h3>¡Listo! Escribinos</h3>
+                <p>Mandanos el resumen por Instagram o WhatsApp y coordinamos la entrega.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="esencia" class="seccion-animada" style="margin-top: 4rem;">
+        <h2 class="titulo-seccion">Nuestra Esencia</h2>
+        <div class="esencia-grid">
+            <div class="esencia-card">
+                <span class="esencia-icono">❤️</span>
+                <h3>Pasión</h3>
+                <p>Cada receta es creada con amor y dedicación, como si fuera para nuestra propia familia.</p>
+            </div>
+            <div class="esencia-card">
+                <span class="esencia-icono" style="animation-delay: 0.5s;">🎂</span>
+                <h3>Calidad</h3>
+                <p>Usamos solo los mejores ingredientes, frescos y seleccionados, para garantizar el mejor sabor.</p>
+            </div>
+            <div class="esencia-card">
+                <span class="esencia-icono" style="animation-delay: 1s;">📍</span>
+                <h3>Berazategui</h3>
+                <p>Orgullosamente locales. Endulzamos los momentos más especiales de nuestra ciudad.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="redes" class="seccion-animada">
+        <div class="ig-section">
+            <h2>¡Seguinos en nuestras redes!</h2>
+            <p>Descubrí promociones exclusivas, detrás de escena y mucho más.</p>
+            <div class="ig-usuario">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                @vvr001m
+            </div>
+            <a href="https://instagram.com/vvr001m" target="_blank" class="btn-ig">
+                Ver nuestro dulce día a día 📸
+            </a>
+        </div>
+    </section>
 </main>
 
+<div class="checkout-overlay" id="checkout-overlay" aria-hidden="true">
+    <section class="checkout-ventana" role="dialog" aria-modal="true" aria-labelledby="checkout-titulo">
+        <button class="checkout-cerrar" type="button" id="checkout-cerrar" aria-label="Cerrar carrito">×</button>
+        <div class="checkout-encabezado">
+            <h2 id="checkout-titulo">Tu compra</h2>
+            <p>Revisá tus productos y elegí cómo querés pagar.</p>
+        </div>
+        <div class="checkout-lista" id="checkout-lista"></div>
+        <div class="checkout-total">
+            <span>Total</span>
+            <strong id="checkout-total">$0</strong>
+        </div>
+        <h3>Medio de pago</h3>
+        <div class="checkout-metodos">
+            <label class="checkout-metodo">
+                <input type="radio" name="medio-pago" value="transferencia" checked>
+                <span>🏦 Transferencia</span>
+            </label>
+            <label class="checkout-metodo">
+                <input type="radio" name="medio-pago" value="tarjeta">
+                <span>💳 Tarjeta</span>
+            </label>
+        </div>
+        <div class="checkout-panel activo" id="panel-transferencia">
+            <h3>Transferencia bancaria</h3>
+            <p class="checkout-ayuda">Realizá la transferencia desde tu banco o billetera virtual usando estos datos:</p>
+            <div class="checkout-alias">
+                <strong id="checkout-alias">CONFIGURAR-ALIAS</strong>
+                <button class="checkout-copiar" type="button" id="copiar-alias">Copiar alias</button>
+            </div>
+            <p class="checkout-ayuda">Titular: <strong id="checkout-titular">Nombre del titular</strong></p>
+            <div class="checkout-aviso">
+                El pedido no se confirma automáticamente. El comercio debe verificar que la transferencia haya sido acreditada.
+            </div>
+        </div>
+        <div class="checkout-panel" id="panel-tarjeta">
+            <h3>Pago con tarjeta</h3>
+            <p class="checkout-ayuda">El pago con tarjeta debe realizarse en una plataforma segura como Mercado Pago.</p>
+            <div class="checkout-aviso">
+                Por seguridad, no ingreses números de tarjeta en esta página. La conexión real requiere configurar una pasarela de pago.
+            </div>
+        </div>
+        <div class="checkout-acciones">
+            <button class="checkout-secundario" type="button" id="seguir-comprando">Seguir comprando</button>
+            <button class="checkout-principal" type="button" id="copiar-resumen">Copiar resumen del pedido</button>
+        </div>
+        <p class="checkout-mensaje" id="checkout-mensaje" aria-live="polite"></p>
+    </section>
+</div>
 
 <footer>
-    <p>Pastelería Papatolio</p>
+    <p>© 2026 Pastelería Papatolio. Todos los derechos reservados.</p>
+    <p style="margin-top: 0.5rem;">
+        Hecho con 💜 en Berazategui | 
+        <a href="https://instagram.com/pasteleria_papatolio" target="_blank">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            @vvr001m
+        </a>
+    </p>
 </footer>
 
-
-<!--
-    Botón flotante del carrito (aparece al agregar productos)
-    JS lo muestra y actualiza el contador
--->
-<button id="carrito-flotante" onclick="verCarrito()" style="display:none;">
-    🛒 <span id="contador-carrito">0</span> productos
+<button id="carrito-flotante" onclick="verCarrito()" type="button" aria-label="Abrir carrito">
+    🛒 Mi carrito <span class="contador" id="contador-carrito">0</span>
 </button>
 
-
-<!--
-    VINCULAMOS EL JS AL FINAL DEL BODY
-    Así el HTML ya existe cuando JS lo intenta modificar
--->
 <script src="PAGINAPRO.js"></script>
-
 </body>
 </html>
